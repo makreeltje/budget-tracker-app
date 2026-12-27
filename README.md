@@ -400,3 +400,7 @@ cd backend && .venv/bin/python -m pytest -q
 cd frontend && npm run test     # Vitest
 cd frontend && npm run lint     # tsc --noEmit
 ```
+
+## Licentie
+
+[MIT](LICENSE)
