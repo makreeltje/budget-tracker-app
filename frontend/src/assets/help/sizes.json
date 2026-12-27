@@ -1,0 +1,202 @@
+{
+  "ai-badge-laptop": {
+    "width": 1820,
+    "height": 160
+  },
+  "ai-badge-telefoon": {
+    "width": 712,
+    "height": 498
+  },
+  "backup-laptop": {
+    "width": 1344,
+    "height": 676
+  },
+  "backup-telefoon": {
+    "width": 716,
+    "height": 932
+  },
+  "budget-jaar-laptop": {
+    "width": 1166,
+    "height": 386
+  },
+  "budget-jaar-telefoon": {
+    "width": 712,
+    "height": 546
+  },
+  "budget-kaarten-laptop": {
+    "width": 896,
+    "height": 588
+  },
+  "budget-kaarten-telefoon": {
+    "width": 716,
+    "height": 588
+  },
+  "budget-tegels-laptop": {
+    "width": 1824,
+    "height": 392
+  },
+  "budget-tegels-telefoon": {
+    "width": 716,
+    "height": 588
+  },
+  "categorieen-bewerken-laptop": {
+    "width": 1120,
+    "height": 884
+  },
+  "categorieen-bewerken-telefoon": {
+    "width": 780,
+    "height": 1170
+  },
+  "categorieen-laptop": {
+    "width": 1820,
+    "height": 386
+  },
+  "categorieen-telefoon": {
+    "width": 716,
+    "height": 552
+  },
+  "importeren-laptop": {
+    "width": 1824,
+    "height": 316
+  },
+  "importeren-telefoon": {
+    "width": 716,
+    "height": 316
+  },
+  "overzicht-positie-laptop": {
+    "width": 1824,
+    "height": 260
+  },
+  "overzicht-positie-telefoon": {
+    "width": 716,
+    "height": 504
+  },
+  "overzicht-tegels-laptop": {
+    "width": 1824,
+    "height": 664
+  },
+  "overzicht-tegels-telefoon": {
+    "width": 716,
+    "height": 656
+  },
+  "rapportage-categorie-laptop": {
+    "width": 1824,
+    "height": 560
+  },
+  "rapportage-categorie-telefoon": {
+    "width": 716,
+    "height": 880
+  },
+  "rapportage-per-rekening-laptop": {
+    "width": 1824,
+    "height": 590
+  },
+  "rapportage-per-rekening-telefoon": {
+    "width": 716,
+    "height": 768
+  },
+  "rapportage-vastvariabel-laptop": {
+    "width": 1824,
+    "height": 656
+  },
+  "rapportage-vastvariabel-telefoon": {
+    "width": 716,
+    "height": 688
+  },
+  "rapportage-vermogen-laptop": {
+    "width": 1824,
+    "height": 784
+  },
+  "rapportage-vermogen-telefoon": {
+    "width": 716,
+    "height": 832
+  },
+  "regels-bekijken-laptop": {
+    "width": 1916,
+    "height": 334
+  },
+  "regels-bekijken-telefoon": {
+    "width": 648,
+    "height": 738
+  },
+  "regels-tabel-laptop": {
+    "width": 1820,
+    "height": 386
+  },
+  "regels-tabel-telefoon": {
+    "width": 716,
+    "height": 1208
+  },
+  "regels-voorstellen-laptop": {
+    "width": 1822,
+    "height": 504
+  },
+  "regels-voorstellen-telefoon": {
+    "width": 716,
+    "height": 846
+  },
+  "rekeningen-beginstand-laptop": {
+    "width": 1120,
+    "height": 668
+  },
+  "rekeningen-beginstand-telefoon": {
+    "width": 780,
+    "height": 792
+  },
+  "rekeningen-laptop": {
+    "width": 1824,
+    "height": 558
+  },
+  "rekeningen-telefoon": {
+    "width": 716,
+    "height": 872
+  },
+  "terugkerend-reeks-laptop": {
+    "width": 1120,
+    "height": 1320
+  },
+  "terugkerend-reeks-telefoon": {
+    "width": 780,
+    "height": 1320
+  },
+  "terugkerend-weergaven-laptop": {
+    "width": 1824,
+    "height": 316
+  },
+  "terugkerend-weergaven-telefoon": {
+    "width": 716,
+    "height": 316
+  },
+  "transacties-categorie-laptop": {
+    "width": 1116,
+    "height": 1100
+  },
+  "transacties-categorie-telefoon": {
+    "width": 780,
+    "height": 1124
+  },
+  "transacties-groep-laptop": {
+    "width": 1820,
+    "height": 106
+  },
+  "transacties-groep-telefoon": {
+    "width": 712,
+    "height": 242
+  },
+  "transacties-weergaven-laptop": {
+    "width": 1824,
+    "height": 88
+  },
+  "transacties-weergaven-telefoon": {
+    "width": 716,
+    "height": 88
+  },
+  "weergave-laptop": {
+    "width": 1344,
+    "height": 846
+  },
+  "weergave-telefoon": {
+    "width": 716,
+    "height": 990
+  }
+}

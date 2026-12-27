@@ -1,0 +1,32 @@
+<!-- @dsCard group="Budgets and accounts" height=460 subtitle="Balance, IBAN, and connection state" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-3)", maxWidth: "560px" } },
+      h(B.AccountCard, {
+        name: "Betaalrekening", iban: "NL91 ABNA 0417 1643 00", balance: 2481.37,
+        initials: "KN", onClick: function () {},
+        badge: h(B.Badge, { tone: "positive", icon: "check" }, "Bijgewerkt 09:42")
+      }),
+      h(B.AccountCard, {
+        name: "Spaarrekening", iban: "NL20 ASNB 0708 1234 56", balance: 14250,
+        initials: "AS", onClick: function () {}
+      }),
+      h(B.AccountCard, {
+        name: "Creditcard", iban: "XXXX XXXX XXXX 4417", balance: -330.18,
+        icon: "wallet", onClick: function () {},
+        badge: h(B.Badge, { tone: "warning", icon: "refresh" }, "Koppeling verouderd")
+      }),
+      h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)", marginTop: "var(--space-2)" } }, "compact · zes of meer rekeningen"),
+      h(B.ListFrame, null,
+        [["Betaalrekening", "KN", 2481.37], ["Spaarrekening", "AS", 14250], ["Creditcard", "CC", -330.18], ["Vakantiepot", "VP", 820]].map(function (a, i) {
+          return h(B.AccountCard, { key: i, compact: true, name: a[0], initials: a[1], balance: a[2], onClick: function () {} });
+        })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

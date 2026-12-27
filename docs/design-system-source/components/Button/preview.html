@@ -1,0 +1,27 @@
+<!-- @dsCard group="Actions" height=260 subtitle="Four variants, both densities" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    function row(density) {
+      return h("div", { "data-density": density, className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, density),
+        h("div", { className: "bt-row" },
+          h(B.Button, { variant: "primary", icon: "plus" }, "Transactie toevoegen"),
+          h(B.Button, { variant: "secondary" }, "Categorie wijzigen"),
+          h(B.Button, { variant: "ghost", icon: "filter" }, "Filteren"),
+          h(B.Button, { variant: "danger", icon: "trash" }, "Transactie verwijderen"),
+          h(B.Button, { variant: "primary", disabled: true }, "Uitgeschakeld")));
+    }
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-5)" } },
+      row("comfortable"),
+      row("compact"),
+      h("div", { style: { maxWidth: "320px" } },
+        h(B.Button, { variant: "primary", fullWidth: true }, "Import starten")));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+# setuptools build metadata, regenerated on every install - it was tracked once and
+# churned in every commit that touched a dependency.
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+# TypeScript incremental build cache: changes on every build, no value in git.
+frontend/tsconfig.tsbuildinfo
+
+# The design system export as delivered by claude.ai - the zip itself is a binary
+# blob nobody can diff or grep. The unpacked, reviewable copy lives in
+# docs/design-system-source/ and is tracked normally; this is just the original
+# archive, kept locally as the raw hand-off.
+budget-tracker-design-system.zip
+
+# Local configuration and data
+.env
+*.local
+backend/static/
+# Bank/creditcard statements dropped at the repo root for a local import test run -
+# real transaction data, never meant to be committed.
+/*.pdf
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

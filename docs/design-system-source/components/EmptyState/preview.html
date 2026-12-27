@@ -1,0 +1,21 @@
+<!-- @dsCard group="Feedback" height=280 subtitle="First run, and a filter with no matches" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { className: "bt-row", style: { gap: "var(--space-6)", alignItems: "stretch", flexWrap: "nowrap" } },
+      h("div", { style: { flex: "1 1 0", border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", background: "var(--surface-raised)" } },
+        h(B.EmptyState, { icon: "bank", title: "Nog geen rekening gekoppeld",
+          action: h(B.Button, { variant: "primary", icon: "plus" }, "Rekening koppelen") },
+          "Koppel een rekening of importeer een CSV-export om je transacties binnen te halen.")),
+      h("div", { style: { flex: "1 1 0", border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", background: "var(--surface-raised)" } },
+        h(B.EmptyState, { icon: "filter", title: "Geen transacties in Vervoer",
+          action: h(B.Button, { variant: "secondary", icon: "close" }, "Filter wissen") },
+          "Er zijn geen transacties in Vervoer tussen 1 en 22 september.")));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

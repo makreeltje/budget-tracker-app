@@ -1,0 +1,34 @@
+<!-- @dsCard group="Charts" height=320 subtitle="Horizontal and vertical, with or without figures" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var items = [
+      { label: "Boodschappen", slot: 1 }, { label: "Vervoer", slot: 2 },
+      { label: "Wonen", slot: 3 }, { label: "Abonnementen", slot: 4 }, { label: "Overig", slot: 0 }
+    ];
+    var withValues = items.map(function (it, i) {
+      return Object.assign({}, it, { value: B.formatMoney([396, 118, 1240, 71.5, 112][i]) });
+    });
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-5)", maxWidth: "520px" } },
+      h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, "onder een staafdiagram"),
+        h(B.ChartLegend, { items: items })),
+      h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, "naast een ring, met bedragen"),
+        h(B.ChartLegend, { items: withValues, vertical: true })),
+      h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, "grootte, niet identiteit · chart-seq"),
+        h("div", { className: "bt-row", style: { gap: "var(--space-1)", flexWrap: "nowrap" } },
+          [1, 2, 3, 4, 5].map(function (i) {
+            return h("span", { key: i, className: "bt-seq-" + i, style: { flex: "1 1 0", height: "22px", borderRadius: "var(--radius-xs)" } });
+          })),
+        h("div", { className: "bt-row", style: { justifyContent: "space-between", font: "400 12px var(--font-sans)", color: "var(--ink-muted)" } },
+          h("span", null, "minder uitgegeven"), h("span", null, "meer"))));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

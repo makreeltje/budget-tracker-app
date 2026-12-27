@@ -1,0 +1,37 @@
+<!-- @dsCard group="Money" height=180 subtitle="A category label, and a filter pill" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var cats = [
+      { label: "Boodschappen", slot: 1 }, { label: "Vervoer", slot: 2 },
+      { label: "Wonen", slot: 3 }, { label: "Abonnementen", slot: 4 },
+      { label: "Zorg", slot: 5 }, { label: "Overig", slot: 0 }
+    ];
+    var s = React.useState({ Vervoer: true }), on = s[0], set = s[1];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)" } },
+      h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, "labels"),
+        h("div", { className: "bt-row" }, cats.map(function (c) {
+          return h(B.CategoryChip, { key: c.label, label: c.label, color: (c.slot === 0 ? "var(--chart-other)" : "var(--chart-" + c.slot + ")") });
+        }))),
+      h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, "filter pills"),
+        h("div", { className: "bt-row" }, cats.map(function (c) {
+          return h(B.CategoryChip, {
+            key: c.label, label: c.label, color: (c.slot === 0 ? "var(--chart-other)" : "var(--chart-" + c.slot + ")"),
+            pressed: !!on[c.label],
+            onClick: function () { var n = Object.assign({}, on); if (n[c.label]) delete n[c.label]; else n[c.label] = true; set(n); }
+          });
+        }))),
+      h("div", { className: "bt-row" },
+        h(B.CategoryChip, { label: "Terugkerend", icon: "refresh" }),
+        h(B.CategoryChip, { label: "Gesplitst", icon: "split" }),
+        h(B.CategoryChip, { label: "Ongecategoriseerd", icon: "tag" })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,27 @@
+<!-- @dsCard group="Money" height=180 subtitle="State, always with an icon and a word" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var rows = [
+      ["neutral", "Concept", "pencil"], ["accent", "Nieuw", "plus"],
+      ["positive", "Op schema", "check"], ["warning", "Bijna op", "alert"],
+      ["negative", "Over budget", "alert"], ["info", "Gepland", "calendar"]
+    ];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)" } },
+      h("div", { className: "bt-row", style: { gap: "var(--space-3)" } },
+        rows.map(function (r) { return h(B.Badge, { key: r[0], tone: r[0], icon: r[2] }, r[1]); })),
+      h("div", { className: "bt-row", style: { gap: "var(--space-3)" } },
+        h(B.Badge, { tone: "negative", icon: "alert" }, "Import mislukt"),
+        h(B.Badge, { tone: "warning", icon: "refresh" }, "Koppeling verouderd"),
+        h(B.Badge, { tone: "positive", icon: "check" }, "Gecategoriseerd"),
+        h(B.Badge, { tone: "neutral" }, "3 transacties")),
+      h("div", { style: { font: "400 13px/18px var(--font-sans)", color: "var(--ink-secondary)", maxWidth: "58ch", paddingTop: "var(--space-2)", borderTop: "1px solid var(--border-subtle)" } },
+        "A badge that carries a state carries an icon. The only badge without one is a neutral count, where the number is the content."));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

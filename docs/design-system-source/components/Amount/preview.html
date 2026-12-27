@@ -1,0 +1,35 @@
+<!-- @dsCard group="Money" height=300 subtitle="Four sizes, three sign modes, tabular throughout" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    function cell(label, node) {
+      return h("div", { className: "bt-stack", style: { gap: "2px" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, label),
+        node);
+    }
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-5)" } },
+      h("div", { className: "bt-row", style: { gap: "var(--space-8)", alignItems: "flex-end" } },
+        cell("hero · saldo", h(B.Amount, { value: 2481.37, size: "hero", sign: "none" })),
+        cell("lg · stat", h(B.Amount, { value: 412.9, size: "lg", sign: "none" })),
+        cell("md · rij", h(B.Amount, { value: -38.45, size: "md" })),
+        cell("sm · subregel", h(B.Amount, { value: 12, size: "sm", tone: "muted", sign: "none" }))),
+      h("div", { className: "bt-row", style: { gap: "var(--space-8)" } },
+        cell("sign auto", h("span", { className: "bt-stack", style: { gap: "2px" } },
+          h(B.Amount, { value: -38.45 }), h(B.Amount, { value: 38.45 }))),
+        cell("sign always", h("span", { className: "bt-stack", style: { gap: "2px" } },
+          h(B.Amount, { value: -38.45, sign: "always" }), h(B.Amount, { value: 1850, sign: "always" }))),
+        cell("sign none", h("span", { className: "bt-stack", style: { gap: "2px" } },
+          h(B.Amount, { value: -38.45, sign: "none", tone: "plain" }), h(B.Amount, { value: 38.45, sign: "none" })))),
+      h("div", { style: { padding: "var(--space-3)", background: "var(--surface-sunken)", borderRadius: "var(--radius-sm)", maxWidth: "260px" } },
+        h("div", { className: "bt-stack", style: { gap: "2px", alignItems: "flex-end" } },
+          [1234.5, -38.45, -7.2, 980, -1.05].map(function (v, i) {
+            return h(B.Amount, { key: i, value: v, sign: "always" });
+          }))));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

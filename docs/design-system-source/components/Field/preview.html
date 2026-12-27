@@ -1,0 +1,37 @@
+<!-- @dsCard group="Forms" height=340 subtitle="Label, help and error for a control the system does not own" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var v = React.useState("2026-09-22"), day = v[0], setDay = v[1];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "460px" } },
+      h(B.Field, {
+        label: "Startdatum",
+        help: "De picker is geen input, dus het id moet expliciet doorgegeven worden."
+      }, function (f) {
+        return h(B.DatePicker, { id: f.id, value: day, onChange: setDay, "aria-describedby": f.describedBy });
+      }),
+      h(B.Field, {
+        label: "Kleur van de categorie",
+        error: "Kies een kleur die nog niet in gebruik is."
+      }, function (f) {
+        return h("div", { className: "bt-row", style: { gap: "var(--space-2)" } },
+          [1,2,3,4,5].map(function (i) {
+            return h("button", {
+              key: i, type: "button", id: i === 1 ? f.id : undefined,
+              "aria-describedby": f.describedBy, "aria-invalid": f.invalid ? "true" : undefined,
+              "aria-label": "Kleur " + i,
+              className: "bt-chip bt-chip--button",
+              style: { width: "32px", padding: 0, justifyContent: "center" }
+            }, h("span", { className: "bt-chip__dot", style: { background: "var(--chart-" + i + ")", width: "14px", height: "14px" } }));
+          }));
+      }),
+      h("pre", { style: { margin: 0, font: "400 12px/18px var(--font-mono)", color: "var(--ink-muted)", background: "var(--surface-sunken)", padding: "var(--space-3)", borderRadius: "var(--radius-sm)", overflow: "auto" } },
+        "<Field label=\"Startdatum\" help=\"\u2026\">\n  {(f) => <DatePicker id={f.id} aria-describedby={f.describedBy} />}\n</Field>"));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

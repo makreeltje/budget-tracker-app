@@ -1,0 +1,37 @@
+<!-- @dsCard group="Layout" height=460 subtitle="There is no Card. This is what a screen is made of." -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h(B.Sections, { style: { maxWidth: "620px" } },
+      h(B.Section, {
+        title: "Deze maand",
+        caption: "1 t/m 22 september",
+        actions: h(B.SegmentedControl, {
+          label: "Periode", value: "maand",
+          options: [{ value: "week", label: "Week" }, { value: "maand", label: "Maand" }]
+        })
+      },
+        h("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--space-3)" } },
+          h(B.StatTile, { label: "Te besteden", value: 1284.6, sign: "none" }),
+          h(B.StatTile, { label: "Uitgegeven", value: 1816.4, sign: "none", delta: -0.12, deltaGoodWhen: "down", caption: "t.o.v. aug" }),
+          h(B.StatTile, { label: "Netto", value: 1284.6, sign: "always" }))),
+      h(B.Section, {
+        title: "Laatste transacties",
+        explain: h(B.Explain, null, "De twintig meest recente transacties van al je rekeningen samen."),
+        actions: h(B.Button, { variant: "ghost", iconEnd: "chevron-right" }, "Alles")
+      },
+        h(B.ListFrame, null,
+          h(B.TransactionRow, { title: "Albert Heijn 1234", meta: "22 sep \u00b7 Boodschappen", amount: -38.45, icon: "tag", sign: "always" }),
+          h(B.TransactionRow, { title: "Salaris september", meta: "22 sep \u00b7 Inkomen", amount: 2850, icon: "arrow-down", sign: "always" }))),
+      h(B.Section, { title: "Budgetten", caption: "Nog 8 dagen in deze periode" },
+        h("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--space-3)" } },
+          h(B.BudgetCard, { category: "Boodschappen", color: "var(--chart-1)", spent: 182.4, limit: 450 }),
+          h(B.BudgetCard, { category: "Vervoer", color: "var(--chart-2)", spent: 118, limit: 130 }))));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

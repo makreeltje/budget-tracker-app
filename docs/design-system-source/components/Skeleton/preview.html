@@ -1,0 +1,29 @@
+<!-- @dsCard group="Feedback" height=280 subtitle="Placeholders shaped like the content they replace" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    function row() {
+      return h("div", { className: "bt-row", style: { gap: "var(--space-3)", padding: "var(--space-2) var(--space-4)", minHeight: "60px", borderBottom: "1px solid var(--border-subtle)", flexWrap: "nowrap" } },
+        h(B.Skeleton, { circle: true, width: 32, height: 32 }),
+        h("span", { className: "bt-stack", style: { gap: "6px", flex: "1 1 auto" } },
+          h(B.Skeleton, { width: "45%", height: 14 }),
+          h(B.Skeleton, { width: "30%", height: 12 })),
+        h(B.Skeleton, { width: 84, height: 16 }));
+    }
+    return h("div", { className: "bt-row", style: { gap: "var(--space-6)", alignItems: "flex-start", flexWrap: "nowrap" } },
+      h("div", { style: { flex: "1 1 0", border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", overflow: "hidden", background: "var(--surface-raised)" } },
+        row(), row(), row()),
+      h("div", { style: { flex: "1 1 0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)" } },
+        [0, 1, 2, 3].map(function (i) {
+          return h("div", { key: i, className: "bt-stat" },
+            h(B.Skeleton, { width: "50%", height: 11 }),
+            h(B.Skeleton, { width: "70%", height: 26, style: { marginTop: "6px" } }));
+        })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

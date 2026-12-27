@@ -1,0 +1,25 @@
+<!-- @dsCard group="Navigation" height=260 subtitle="Screen title, back, and up to three actions" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    function frame(label, node) {
+      return h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)" } }, label),
+        h("div", { style: { border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", overflow: "hidden" } }, node));
+    }
+    var actions = h("span", { className: "bt-row", style: { gap: "0", flexWrap: "nowrap" } },
+      h(B.IconButton, { icon: "search", label: "Zoeken" }),
+      h(B.IconButton, { icon: "filter", label: "Filteren" }));
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "620px" } },
+      frame("root screen", h(B.TopBar, { title: "Transacties", actions: actions })),
+      frame("detail screen, scrolled", h(B.TopBar, { title: "Albert Heijn 1234", onBack: function () {}, scrolled: true,
+        actions: h(B.IconButton, { icon: "pencil", label: "Bewerken" }) })),
+      frame("long title truncates", h(B.TopBar, { title: "Boodschappen en huishoudelijke uitgaven, september 2026", onBack: function () {}, actions: actions })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

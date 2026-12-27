@@ -1,0 +1,32 @@
+<!-- @dsCard group="Layout" height=380 subtitle="The border-radius-overflow frame around a stack of rows" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { className: "bt-row", style: { gap: "var(--space-5)", alignItems: "flex-start", flexWrap: "nowrap" } },
+      h("div", { style: { flex: "1 1 0" } },
+        h(B.ListFrame, {
+          header: h(React.Fragment, null,
+            h("span", null, "Betaalrekening"),
+            h("span", { className: "bt-spacer" }),
+            h("span", null, "22 sep")),
+          footer: h(React.Fragment, null,
+            h("span", null, "Dagtotaal"),
+            h("span", { className: "bt-spacer" }),
+            h(B.Amount, { value: 2811.55, size: "sm", sign: "always" }))
+        },
+          h(B.TransactionRow, { title: "Albert Heijn 1234", meta: "Boodschappen", amount: -38.45, icon: "tag", sign: "always" }),
+          h(B.TransactionRow, { title: "Salaris september", meta: "Inkomen", amount: 2850, icon: "arrow-down", sign: "always" }),
+          h(B.TransactionRow, { title: "NS Reizigers", meta: "Vervoer", amount: -12.6, icon: "tag", sign: "always" }))),
+      h("div", { style: { flex: "1 1 0" } },
+        h("span", { style: { display: "block", font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: "var(--space-2)" } }, "flush \u00b7 rand tot rand op mobiel"),
+        h(B.ListFrame, { flush: true },
+          h(B.TransactionRow, { title: "Spotify AB", meta: "Abonnementen", amount: -11.99, icon: "refresh", sign: "always" }),
+          h(B.TransactionRow, { title: "Vitens", meta: "Wonen", amount: -28.5, icon: "tag", sign: "always" }))));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

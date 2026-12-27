@@ -1,0 +1,31 @@
+<!-- @dsCard group="Transactions" height=360 subtitle="The same row at both densities" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var tx = [
+      { title: "Albert Heijn 1234", meta: "Vandaag · Betaalrekening · Boodschappen", amount: -38.45, icon: "tag", balance: 2481.37 },
+      { title: "Salaris september", meta: "Vandaag · Betaalrekening · Inkomen", amount: 2850, icon: "arrow-down", balance: 2519.82 },
+      { title: "NS Reizigers", meta: "Gisteren · Creditcard · Vervoer", amount: -12.6, icon: "tag", balance: null,
+        badge: h(B.Badge, { tone: "warning", icon: "alert" }, "Ongecategoriseerd") },
+      { title: "Spotify AB", meta: "20 sep · Betaalrekening · Abonnementen", amount: -11.99, icon: "refresh", balance: null }
+    ];
+    function list(density, label) {
+      return h("div", { "data-density": density, style: { flex: "1 1 0", minWidth: 0 } },
+        h("span", { style: { display: "block", font: "600 11px var(--font-sans)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-muted)", marginBottom: "var(--space-2)" } }, label),
+        h("div", { style: { border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", overflow: "hidden" } },
+          h(B.DayDivider, { label: "Vandaag", total: 2811.55 }),
+          tx.slice(0, 2).map(function (t, i) { return h(B.TransactionRow, Object.assign({ key: i, sign: "always" }, t)); }),
+          h(B.DayDivider, { label: "21 sep", total: -12.6 }),
+          tx.slice(2).map(function (t, i) { return h(B.TransactionRow, Object.assign({ key: "b" + i, sign: "always", selected: i === 0 }, t)); })));
+    }
+    return h("div", { className: "bt-row", style: { gap: "var(--space-6)", alignItems: "flex-start", flexWrap: "nowrap" } },
+      list("comfortable", "comfortable · mobiel"),
+      list("compact", "compact · desktop"));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

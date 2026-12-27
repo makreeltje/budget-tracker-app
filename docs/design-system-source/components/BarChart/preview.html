@@ -1,0 +1,43 @@
+<!-- @dsCard group="Charts" height=560 subtitle="Single series, stacked categories, and cash flow across zero" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var months = ["apr", "mei", "jun", "jul", "aug", "sep"];
+    var single = months.map(function (m, i) { return { label: m, value: [1640, 1810, 1720, 2050, 2065, 1816][i] }; });
+    var stacked = months.map(function (m, i) {
+      return { label: m, segments: [
+        { key: "Boodschappen", value: [420, 455, 430, 470, 482, 396][i], slot: 1 },
+        { key: "Vervoer", value: [180, 210, 160, 240, 230, 118][i], slot: 2 },
+        { key: "Wonen", value: [1240, 1240, 1240, 1240, 1240, 1240][i], slot: 3 },
+        { key: "Overig", value: [90, 105, 88, 140, 152, 112][i], slot: 0 }
+      ] };
+    });
+    var flow = months.map(function (m, i) { return { label: m, value: [1280, -190, 640, 810, -120, 1285][i] }; });
+    function block(title, note, node) {
+      return h("div", { className: "bt-stack", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "600 16px/22px var(--font-sans)" } }, title),
+        h("span", { style: { font: "400 12px/16px var(--font-sans)", color: "var(--ink-muted)" } }, note),
+        node);
+    }
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-6)", maxWidth: "620px" } },
+      block("Uitgaven per maand", "Eén reeks, dus slot 1 en geen legenda — de titel benoemt de reeks.",
+        h(B.BarChart, { data: single, height: 150, width: 560, ariaLabel: "Uitgaven per maand, april tot september" })),
+      block("Uitgaven per categorie", "Vier reeksen, dus altijd een legenda; slots in vaste volgorde.",
+        h(B.BarChart, {
+          data: stacked, height: 170, width: 560,
+          ariaLabel: "Uitgaven per categorie per maand",
+          legend: h(B.ChartLegend, { items: [
+            { label: "Boodschappen", slot: 1 }, { label: "Vervoer", slot: 2 },
+            { label: "Wonen", slot: 3 }, { label: "Overig", slot: 0 }
+          ] })
+        })),
+      block("Netto per maand", "Polariteit: positief en negatief om een nullijn.",
+        h(B.BarChart, { data: flow, tone: "polarity", height: 150, width: 560, ariaLabel: "Netto per maand" })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,37 @@
+<!-- @dsCard group="Forms" height=470 subtitle="What a Select becomes past about a dozen options" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var cats = [
+      ["Boodschappen",1],["Vervoer",2],["Wonen",3],["Abonnementen",4],["Zorg",5],["Verzekeringen",6],
+      ["Kleding",7],["Horeca",8],["Vakantie",1],["Sport",2],["Cadeaus",3],["Goede doelen",4],
+      ["Kinderopvang",5],["Studie",6],["Huisdieren",7],["Elektronica",8],["Meubels",1],["Tuin",2],
+      ["Auto onderhoud",3],["Brandstof",4],["Parkeren",5],["OV",6],["Fiets",7],["Telefoon",8],
+      ["Internet",1],["Energie",2],["Water",3],["Gemeentelijke belastingen",4],["Zorgverzekering",5],
+      ["Tandarts",6],["Apotheek",7],["Kapper",8],["Boeken",1],["Muziek",2],["Films",3],["Games",4],
+      ["Spaargeld",5],["Beleggen",6],["Overboeking",7],["Overig",0]
+    ].map(function (c) {
+      return { value: c[0], label: c[0], color: c[1] === 0 ? "var(--chart-other)" : "var(--chart-" + c[1] + ")" };
+    });
+    var v = React.useState("Boodschappen"), value = v[0], setValue = v[1];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "460px" } },
+      h(B.Field, { label: "Categorie", help: "40 categorie\u00ebn. Zoeken matcht overal in de naam, niet alleen aan het begin." },
+        function (f) {
+          return h(B.Combobox, {
+            id: f.id, options: cats, value: value, onChange: setValue, defaultOpen: true,
+            "aria-describedby": f.describedBy,
+            searchPlaceholder: "Zoek een categorie\u2026"
+          });
+        }),
+      h("span", { style: { font: "400 12px/16px var(--font-sans)", color: "var(--ink-muted)", maxWidth: "52ch" } },
+        "Probeer \"verzek\" of \"belasting\" \u2014 een native select vindt die alleen als je het eerste woord raadt."),
+      h("div", { style: { padding: "var(--space-3)", background: "var(--surface-sunken)", borderRadius: "var(--radius-sm)", font: "400 13px var(--font-sans)", color: "var(--ink-secondary)" } },
+        "gekozen: ", h("strong", null, value)));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,37 @@
+<!-- @dsCard group="Forms" height=340 subtitle="One of many, when the options do not fit on a line" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var a = React.useState("month"), period = a[0], setPeriod = a[1];
+    var b = React.useState("skip"), dup = b[0], setDup = b[1];
+    return h("div", { className: "bt-row", style: { gap: "var(--space-8)", alignItems: "flex-start", flexWrap: "nowrap" } },
+      h("div", { style: { flex: "1 1 0" } },
+        h(B.Field, { label: "Budgetperiode" }, function () {
+          return h(B.RadioGroup, {
+            label: "Budgetperiode", value: period, onChange: setPeriod,
+            options: [
+              { value: "month", label: "Per kalendermaand", help: "Loopt van de 1e tot de laatste dag." },
+              { value: "salary", label: "Per salarisperiode", help: "Start op de dag dat je salaris binnenkomt." },
+              { value: "week", label: "Per week", help: "Maandag tot en met zondag." }
+            ]
+          });
+        })),
+      h("div", { style: { flex: "1 1 0" } },
+        h(B.Field, { label: "Bij dubbele transacties in een import" }, function () {
+          return h(B.RadioGroup, {
+            label: "Bij dubbele transacties", value: dup, onChange: setDup,
+            options: [
+              { value: "skip", label: "Overslaan", help: "Aanbevolen.", trailing: h(B.Badge, { tone: "accent" }, "Standaard") },
+              { value: "import", label: "Toch importeren" },
+              { value: "ask", label: "Per transactie vragen", help: "Traag bij grote bestanden.", disabled: true }
+            ]
+          });
+        })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,665 @@
+@import "tailwindcss";
+
+/* Budget Tracker design system — tokens.
+   Source: a design system built with Claude on claude.ai, exported as
+   budget-tracker-design-system.zip (tokens.json/tokens.css). This block is the
+   hand-ported equivalent of that tokens.css, kept in this app's existing
+   three-state theming shape (see the dark block below) instead of the export's own
+   [data-theme="dark"]-only block, so nothing else about how theming works here
+   changes. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./assets/fonts/IBMPlexSans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./assets/fonts/IBMPlexSans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./assets/fonts/IBMPlexSans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./assets/fonts/IBMPlexMono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./assets/fonts/IBMPlexMono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="light"] {
+  --surface-base: #faf8f5;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f1eee7;
+  --surface-hover: #ebe7de;
+  --surface-selected: #e0edea;
+  --surface-inverse: #262220;
+  --surface-scrim: #26222099;
+  --ink-primary: #1b1815;
+  --ink-secondary: #4f4841;
+  --ink-muted: #6d6659;
+  --ink-placeholder: #8a8375;
+  --ink-inverse: #f7f4ee;
+  --border-subtle: #eae6dd;
+  --border-default: #dbd5ca;
+  --border-strong: #8f887a;
+  --accent: #0d6259;
+  --accent-hover: #0a4f48;
+  --accent-active: #073d38;
+  --accent-subtle: #dceeeb;
+  --accent-strong: #0a4f48;
+  --accent-border: #7cbeb6;
+  --on-accent: #ffffff;
+  --positive: #226e3c;
+  --positive-subtle: #ddf0e2;
+  --positive-strong: #1a5730;
+  --positive-border: #86bd99;
+  --on-positive: #ffffff;
+  --negative: #a5352a;
+  --negative-subtle: #fbe4df;
+  --negative-strong: #8c2a21;
+  --negative-border: #d38d83;
+  --on-negative: #ffffff;
+  --warning: #8a5605;
+  --warning-subtle: #fbecd2;
+  --warning-strong: #714604;
+  --warning-border: #c9a15a;
+  --on-warning: #ffffff;
+  --info: #1c5c8f;
+  --info-subtle: #dfeaf4;
+  --info-strong: #164a73;
+  --info-border: #8ab4d4;
+  --on-info: #ffffff;
+  --focus-ring: #0d6259;
+  --focus-ring-offset: #ffffff;
+  --chart-1: #028f86;
+  --chart-2: #cf5500;
+  --chart-3: #dc5597;
+  --chart-4: #b38106;
+  --chart-5: #066dd5;
+  --chart-6: #3e8b02;
+  --chart-7: #6546be;
+  --chart-8: #c73931;
+  --chart-other: #7d7669;
+
+  /* v9 export's official wayfinding set. Only three hues - the export is explicit
+     that a fourth cannot pass its own contrast/CVD checks (ΔE 1.6 under
+     deuteranopia). Help.tsx's fourth group ("Aan de slag") uses position instead of
+     a colour: it is always first, both in the index and in reading order. See
+     docs/roadmap.md, fase H. */
+  --way-1: #0389a0;
+  --way-2: #5550c0;
+  --way-3: #a92963;
+  --way-1-subtle: #c7f0fb;
+  --way-2-subtle: #e3e6fe;
+  --way-3-subtle: #ffdee8;
+  --chart-seq-1: #7cafa7;
+  --chart-seq-2: #479d92;
+  --chart-seq-3: #09897d;
+  --chart-seq-4: #027166;
+  --chart-seq-5: #045951;
+  --chart-grid: #e8e3d9;
+  --chart-axis: #6d6659;
+  --chart-track: #ebe7de;
+  --chart-baseline: #8f887a;
+  --shadow-sm: 0 1px 2px #1b181514;
+  --shadow-md:
+    0 2px 8px #1b18151f, 0 1px 2px #1b181514;
+  --shadow-lg:
+    0 12px 32px #1b181529, 0 2px 8px #1b18151f;
+}
+
+/* Dark mode: same token names, different values - see index.css's original comment
+   (kept below in spirit): every utility just reads var(--x), so redefining the
+   variable here is all that is needed, no `dark:` variant classes anywhere in the
+   app. Three states, applied by components/Theme.tsx setting (or removing)
+   `data-theme` on <html>: "system" removes the attribute and falls through to the
+   media query below; "light"/"dark" set it explicitly and always win, regardless of
+   the OS preference - the plain [data-theme="dark"] rule has to come after the media
+   block so an explicit choice overrides "system" while the OS is dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-base: #15130f;
+    --surface-raised: #1e1b16;
+    --surface-sunken: #100e0b;
+    --surface-hover: #26231c;
+    --surface-selected: #17312d;
+    --surface-inverse: #f2efe8;
+    --surface-scrim: #0a0806bf;
+    --ink-primary: #f4f1ea;
+    --ink-secondary: #c2bbae;
+    --ink-muted: #948d7f;
+    --ink-placeholder: #746d60;
+    --ink-inverse: #1b1815;
+    --border-subtle: #26231c;
+    --border-default: #34302a;
+    --border-strong: #726c5e;
+    --accent: #3dbfb0;
+    --accent-hover: #59cdc0;
+    --accent-active: #75d9ce;
+    --accent-subtle: #123832;
+    --accent-strong: #7fd6ca;
+    --accent-border: #1f6b62;
+    --on-accent: #04211e;
+    --positive: #6cc189;
+    --positive-subtle: #12291b;
+    --positive-strong: #93d6a8;
+    --positive-border: #2b5c3c;
+    --on-positive: #05200f;
+    --negative: #f08379;
+    --negative-subtle: #331512;
+    --negative-strong: #f6a9a2;
+    --negative-border: #6b2b25;
+    --on-negative: #2c0b07;
+    --warning: #dfa63f;
+    --warning-subtle: #322209;
+    --warning-strong: #e8bf76;
+    --warning-border: #6a4f14;
+    --on-warning: #231703;
+    --info: #6fb0e3;
+    --info-subtle: #0f2537;
+    --info-strong: #a2cced;
+    --info-border: #24567a;
+    --on-info: #03192a;
+    --focus-ring: #4fd0c2;
+    --focus-ring-offset: #15130f;
+    --chart-1: #0ba89e;
+    --chart-2: #e86519;
+    --chart-3: #df599a;
+    --chart-4: #bc8802;
+    --chart-5: #338bf6;
+    --chart-6: #55a826;
+    --chart-7: #886de9;
+    --chart-8: #e15248;
+    --chart-other: #8a8376;
+
+    --way-1: #04a3be;
+    --way-2: #7577e3;
+    --way-3: #ce5686;
+    --way-1-subtle: #002830;
+    --way-2-subtle: #1e1f3d;
+    --way-3-subtle: #371623;
+    --chart-seq-1: #06655b;
+    --chart-seq-2: #057d71;
+    --chart-seq-3: #329387;
+    --chart-seq-4: #59a79c;
+    --chart-seq-5: #7cbcb2;
+    --chart-grid: #2a2620;
+    --chart-axis: #948d7f;
+    --chart-track: #26231c;
+    --chart-baseline: #726c5e;
+    --shadow-sm: 0 1px 2px #00000066;
+    --shadow-md:
+      0 2px 8px #0000007a, 0 1px 2px #00000066;
+    --shadow-lg:
+      0 12px 32px #00000099, 0 2px 8px #0000007a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface-base: #15130f;
+  --surface-raised: #1e1b16;
+  --surface-sunken: #100e0b;
+  --surface-hover: #26231c;
+  --surface-selected: #17312d;
+  --surface-inverse: #f2efe8;
+  --surface-scrim: #0a0806bf;
+  --ink-primary: #f4f1ea;
+  --ink-secondary: #c2bbae;
+  --ink-muted: #948d7f;
+  --ink-placeholder: #746d60;
+  --ink-inverse: #1b1815;
+  --border-subtle: #26231c;
+  --border-default: #34302a;
+  --border-strong: #726c5e;
+  --accent: #3dbfb0;
+  --accent-hover: #59cdc0;
+  --accent-active: #75d9ce;
+  --accent-subtle: #123832;
+  --accent-strong: #7fd6ca;
+  --accent-border: #1f6b62;
+  --on-accent: #04211e;
+  --positive: #6cc189;
+  --positive-subtle: #12291b;
+  --positive-strong: #93d6a8;
+  --positive-border: #2b5c3c;
+  --on-positive: #05200f;
+  --negative: #f08379;
+  --negative-subtle: #331512;
+  --negative-strong: #f6a9a2;
+  --negative-border: #6b2b25;
+  --on-negative: #2c0b07;
+  --warning: #dfa63f;
+  --warning-subtle: #322209;
+  --warning-strong: #e8bf76;
+  --warning-border: #6a4f14;
+  --on-warning: #231703;
+  --info: #6fb0e3;
+  --info-subtle: #0f2537;
+  --info-strong: #a2cced;
+  --info-border: #24567a;
+  --on-info: #03192a;
+  --focus-ring: #4fd0c2;
+  --focus-ring-offset: #15130f;
+  --chart-1: #0ba89e;
+  --chart-2: #e86519;
+  --chart-3: #df599a;
+  --chart-4: #bc8802;
+  --chart-5: #338bf6;
+  --chart-6: #55a826;
+  --chart-7: #886de9;
+  --chart-8: #e15248;
+  --chart-other: #8a8376;
+
+  --way-1: #04a3be;
+  --way-2: #7577e3;
+  --way-3: #ce5686;
+  --way-1-subtle: #002830;
+  --way-2-subtle: #1e1f3d;
+  --way-3-subtle: #371623;
+  --chart-seq-1: #06655b;
+  --chart-seq-2: #057d71;
+  --chart-seq-3: #329387;
+  --chart-seq-4: #59a79c;
+  --chart-seq-5: #7cbcb2;
+  --chart-grid: #2a2620;
+  --chart-axis: #948d7f;
+  --chart-track: #26231c;
+  --chart-baseline: #726c5e;
+  --shadow-sm: 0 1px 2px #00000066;
+  --shadow-md:
+    0 2px 8px #0000007a, 0 1px 2px #00000066;
+  --shadow-lg:
+    0 12px 32px #00000099, 0 2px 8px #0000007a;
+}
+
+/* Non-color tokens: identical in both themes, so they live outside the theme
+   blocks above.
+
+   Spacing IS defined here, unlike a first pass at this file assumed: the 4px
+   grid (space-1=4px … space-16=64px) is numerically identical to Tailwind v4's
+   own default spacing scale (p-4 = 1rem = 16px, etc.), so no *Tailwind utility*
+   in this app's own className strings needed to change - but design-system.css
+   (the design system's own bundle.css, ported unchanged) references
+   `var(--space-N)` directly as a raw CSS custom property, independent of
+   Tailwind entirely. Without these declared, every gap/padding in that file
+   that uses var(--space-N) is invalid at computed-value time and silently
+   falls back to its initial value (found live: every bt-card/bt-chip/bt-empty/
+   bt-banner/bt-legend/bt-tooltip had zero padding and zero gap - computed
+   `gap` read "normal", not 8px - because --space-2 did not exist). */
+:root {
+  --space-0: 0;
+  --space-0\.5: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-tap-min: 44px;
+  --size-topbar: 56px;
+  --size-bottom-nav: 56px;
+  --size-sidenav: 248px;
+  --size-sidenav-collapsed: 64px;
+  --size-content-max: 1200px;
+  --size-sheet-max: 560px;
+  --size-meter-track: 6px;
+  --size-hairline: 1px;
+  --density-comfortable-control: 44px;
+  --density-comfortable-row: 60px;
+  --density-comfortable-gap: 12px;
+  --density-comfortable-pad-x: 16px;
+  --density-compact-control: 32px;
+  --density-compact-row: 40px;
+  --density-compact-gap: 8px;
+  --density-compact-pad-x: 12px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  /* v9 export's motion scale - nothing in the system uses a value that isn't one of
+     these. duration-fast is something already on screen changing appearance (hover,
+     press, focus); duration-base is something small arriving or leaving (a menu, a
+     tooltip, a toast); duration-slow is something large moving (a sheet, a modal and
+     its scrim). Phase I retires this app's own literal ms values in favour of these. */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+  --duration-none: 0ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-scrim: 30;
+  --z-overlay: 40;
+  --z-toast: 50;
+}
+
+/* Wires the tokens above into Tailwind v4 utilities: bg-surface-base,
+   text-ink-primary, border-border-strong, etc. Referencing the var (not the hex)
+   is what lets a utility class re-resolve under [data-theme] - copying hex values
+   into this block would freeze every utility to Light. Radii are the one place we
+   set literal values directly, because Tailwind's own default radius scale
+   (rounded-md=6px, rounded-lg=8px...) doesn't line up with this system's
+   (radius-md=8px, radius-lg=12px...) - overriding --radius-* here means the
+   existing rounded-md/rounded-lg classes across the app pick up the right sizes
+   with no renames needed anywhere else. */
+@theme inline {
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-scrim: var(--surface-scrim);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-placeholder: var(--ink-placeholder);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-border: var(--accent-border);
+  --color-on-accent: var(--on-accent);
+  --color-positive: var(--positive);
+  --color-positive-subtle: var(--positive-subtle);
+  --color-positive-strong: var(--positive-strong);
+  --color-positive-border: var(--positive-border);
+  --color-on-positive: var(--on-positive);
+  --color-negative: var(--negative);
+  --color-negative-subtle: var(--negative-subtle);
+  --color-negative-strong: var(--negative-strong);
+  --color-negative-border: var(--negative-border);
+  --color-on-negative: var(--on-negative);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-border: var(--warning-border);
+  --color-on-warning: var(--on-warning);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-strong: var(--info-strong);
+  --color-info-border: var(--info-border);
+  --color-on-info: var(--on-info);
+  --color-focus-ring: var(--focus-ring);
+  --color-focus-ring-offset: var(--focus-ring-offset);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-other: var(--chart-other);
+  --color-chart-seq-1: var(--chart-seq-1);
+  --color-chart-seq-2: var(--chart-seq-2);
+  --color-chart-seq-3: var(--chart-seq-3);
+  --color-chart-seq-4: var(--chart-seq-4);
+  --color-chart-seq-5: var(--chart-seq-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-track: var(--chart-track);
+  --color-chart-baseline: var(--chart-baseline);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-none: 0;
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+/* Type scale, ported from the design system's tokens.css. Plain utility classes
+   (not @utility - none of these need a variant like hover: or a breakpoint prefix,
+   and @utility's ordering guarantees don't buy anything here). font-variant-numeric
+   on the Numeric group is what keeps a column of amounts aligned on the decimal
+   comma - never set an amount in .body. */
+.display-lg {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.display-md {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.display-sm {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.subheading {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.amount-hero {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.amount-lg {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.amount {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.amount-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+@import "./components/design-system.css";
+
+/* Screenshots on the Uitleg page come in a light and a dark version. Which one shows
+   follows exactly the same three states as the tokens above: an explicit data-theme
+   wins, otherwise the OS preference decides. Both images carry `loading="lazy"`, and a
+   `display: none` image is never in the viewport, so the set that is hidden is never
+   fetched either. */
+.shot-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shot-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .shot-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .shot-light {
+  display: none;
+}
+:root[data-theme="dark"] .shot-dark {
+  display: block;
+}
+
+/* Per device, the same way: phone captures below bp-md, laptop captures from it up. */
+.shot-laptop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .shot-laptop {
+    display: block;
+  }
+  .shot-telefoon {
+    display: none;
+  }
+}
+
+/* Anchor links glide instead of jumping. Mostly for the Uitleg page, where the index
+   sends you somewhere far down and a hard jump leaves you unsure whether you moved or
+   the page swapped. scroll-padding keeps the target clear of the sticky header, and
+   element.scrollIntoView() picks this up too, so the code does not repeat itself.
+
+   Honoured only when the visitor has not asked for less motion: for anyone who has,
+   a smooth scroll is exactly the kind of movement they switched off. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  /* Exactly the height of the sticky header (h-14). Any more and a strip of the section
+     you were leaving stays in view above the one you jumped to; on the Uitleg page,
+     where every section opens with a rule, that read as landing in the wrong place. The
+     breathing room comes from the section's own top padding instead. */
+  scroll-padding-top: 3.5rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--surface-base);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  /* duration-fast/ease-standard: "something already on screen changing
+     appearance" is exactly a theme swap - was a literal 150ms ease before v9's
+     motion scale existed to snap it to (120ms, negligible difference). */
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+/* Horizontal overflow without a visible scrollbar, for the navigation bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

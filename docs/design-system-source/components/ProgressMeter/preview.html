@@ -1,0 +1,26 @@
+<!-- @dsCard group="Money" height=300 subtitle="On track, approaching, over — with the words to match" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var cases = [
+      { label: "Boodschappen", spent: 182.4, limit: 450 },
+      { label: "Vervoer", spent: 118, limit: 130 },
+      { label: "Abonnementen", spent: 71.5, limit: 60 }
+    ];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-5)", maxWidth: "520px" } },
+      cases.map(function (c, i) {
+        return h("div", { key: i, className: "bt-stack", style: { gap: "var(--space-1)" } },
+          h("span", { style: { font: "600 14px/20px var(--font-sans)" } }, c.label),
+          h(B.ProgressMeter, { spent: c.spent, limit: c.limit, label: c.label }));
+      }),
+      h("div", { className: "bt-stack", style: { gap: "var(--space-1)", paddingTop: "var(--space-2)", borderTop: "1px solid var(--border-subtle)" } },
+        h("span", { style: { font: "400 12px/16px var(--font-sans)", color: "var(--ink-muted)" } }, "met markering op de vorige maand"),
+        h(B.ProgressMeter, { spent: 240, limit: 450, label: "Boodschappen", marker: 310 })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

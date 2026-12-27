@@ -1,0 +1,19 @@
+<!-- @dsCard group="Forms" height=300 subtitle="Label, help, affixes, error, mono" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4) var(--space-6)", maxWidth: "720px" } },
+      h(B.TextField, { label: "Omschrijving", defaultValue: "Albert Heijn 1234", help: "Zoals je bank het doorgeeft." }),
+      h(B.TextField, { label: "Zoeken", placeholder: "Zoek op naam of bedrag", prefix: h(B.Icon, { name: "search", size: 16 }) }),
+      h(B.TextField, { label: "Tegenrekening", defaultValue: "NL91 ABNA 0417 1643 00", mono: true, help: "IBAN, met spaties." }),
+      h(B.TextField, { label: "Referentie", defaultValue: "", error: "Vul een referentie in of laat het veld leeg." }),
+      h(B.TextField, { label: "Bankkoppeling", defaultValue: "KNAB", disabled: true, help: "Wordt beheerd door de koppeling." }),
+      h(B.TextField, { label: "Notitie", placeholder: "Optioneel", suffix: "0/140" }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

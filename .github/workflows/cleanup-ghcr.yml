@@ -1,0 +1,43 @@
+name: Opschonen GHCR-images
+
+on:
+  # Draait direct na een geslaagde CI-run, niet op een vaste kalender - een stille
+  # repo (geen pushes) veroorzaakt dan ook geen wekelijkse run voor niets. Alleen een
+  # push naar main of een branch publiceert een nieuw image (de "pull_request"-trigger
+  # van CI niet), dus alleen dát event triggert hier opschoning.
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      # GEEN "untagged versions" opschoonstap meer hier. Die bestond ooit ("altijd
+      # veilig om te verwijderen" - dat klopte niet): elke build laat naast de
+      # getagde image ook een losse, ongetagde attestation-manifest achter
+      # (BuildKit's provenance-attestation, tot ci.yml die uitzette). Die stap
+      # verwijderde die attestation-manifests zodra ze verschenen, wat de manifest
+      # list van de bijbehorende tag zelf kapotmaakte - "content not found" bij een
+      # pull, incident op 2026-09-14, zie docs/roadmap.md. Nu ci.yml geen
+      # attestations meer publiceert ontstaan er ook geen ongetagde versions meer om
+      # op te ruimen; de stap hieronder (getagde historie begrenzen) is genoeg.
+
+      # Elke push - ook op feature branches - laat een unieke versie- en sha-tag
+      # achter die nooit vanzelf verdwijnt. Dit begrenst de opbouw met behoud van
+      # een ruime rollback-historie; pas het getal aan als 30 niet meer past.
+      - name: Oude versies opruimen (bewaar de nieuwste 30)
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: ${{ github.event.repository.name }}
+          package-type: container
+          min-versions-to-keep: 30
+          token: ${{ secrets.GHCR_DELETE_TOKEN }}

@@ -1,0 +1,40 @@
+<!-- @dsCard group="Transactions" height=340 subtitle="The desktop transaction view, sortable and dense" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var rows = [
+      { id: 1, date: "22 sep", who: "Albert Heijn 1234", cat: "Boodschappen", slot: 1, acc: "Betaalrekening", amount: -38.45, balance: 2481.37 },
+      { id: 2, date: "22 sep", who: "Salaris september", cat: "Inkomen", slot: 6, acc: "Betaalrekening", amount: 2850, balance: 2519.82 },
+      { id: 3, date: "21 sep", who: "NS Reizigers", cat: "Vervoer", slot: 2, acc: "Creditcard", amount: -12.6, balance: -330.18 },
+      { id: 4, date: "20 sep", who: "Spotify AB", cat: "Abonnementen", slot: 4, acc: "Betaalrekening", amount: -11.99, balance: -317.58 },
+      { id: 5, date: "20 sep", who: "Vitens", cat: "Wonen", slot: 3, acc: "Betaalrekening", amount: -28.5, balance: -305.59 }
+    ];
+    var s = React.useState({ key: "date", dir: "desc" }), sort = s[0], setSort = s[1];
+    var sel = React.useState(3), selectedId = sel[0], setSel = sel[1];
+    var columns = [
+      { key: "date", header: "Datum", sortable: true, width: "88px" },
+      { key: "who", header: "Tegenpartij", sortable: true },
+      { key: "cat", header: "Categorie", render: function (r) { return h(B.CategoryChip, { label: r.cat, color: (r.slot === 0 ? "var(--chart-other)" : "var(--chart-" + r.slot + ")") }); } },
+      { key: "acc", header: "Rekening" },
+      { key: "amount", header: "Bedrag", numeric: true, sortable: true, width: "128px",
+        render: function (r) { return h(B.Amount, { value: r.amount, sign: "always" }); } },
+      { key: "balance", header: "Saldo", numeric: true, width: "128px",
+        render: function (r) { return h(B.Amount, { value: r.balance, sign: "auto", tone: "muted" }); } }
+    ];
+    return h("div", { "data-density": "compact", style: { maxWidth: "620px" } },
+      h(B.DataTable, {
+        caption: "Transacties, september 2026",
+        stickyFirst: true,
+        footer: [{ date: "Totaal", amount: 2758.46, balance: 2481.37 }],
+        columns: columns, rows: rows, sort: sort, selectedId: selectedId,
+        onSort: function (k) { setSort({ key: k, dir: sort.key === k && sort.dir === "desc" ? "asc" : "desc" }); },
+        onRowClick: function (r) { setSel(r.id); }
+      }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,255 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Icons": {
+      "files": {
+        "alert.svg": {
+          "blob": "2828c5f653d7c68d5236bb4116819ba6",
+          "name": "alert.svg",
+          "size": 247,
+          "type": "image/svg+xml"
+        },
+        "arrow-down.svg": {
+          "blob": "c2b0ff4952e642c3002fd160e3bb3bfc",
+          "name": "arrow-down.svg",
+          "size": 242,
+          "type": "image/svg+xml"
+        },
+        "arrow-up.svg": {
+          "blob": "1c8833f5720e01f1863dfc9b3d9b1489",
+          "name": "arrow-up.svg",
+          "size": 241,
+          "type": "image/svg+xml"
+        },
+        "bank.svg": {
+          "blob": "82a87d7b12f0a0a2e2cfc61b3de34471",
+          "name": "bank.svg",
+          "size": 274,
+          "type": "image/svg+xml"
+        },
+        "bars.svg": {
+          "blob": "f0b4146409456bd4fd43abcbd3a7255c",
+          "name": "bars.svg",
+          "size": 243,
+          "type": "image/svg+xml"
+        },
+        "calendar.svg": {
+          "blob": "3adc65981bfe18c0cd9cdd2b74d44a9e",
+          "name": "calendar.svg",
+          "size": 251,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "blob": "60f947305a02d3edebd6edaed71c626d",
+          "name": "check.svg",
+          "size": 219,
+          "type": "image/svg+xml"
+        },
+        "chevron-down.svg": {
+          "blob": "a5e7823ce994b953f983d8a35cd9bb55",
+          "name": "chevron-down.svg",
+          "size": 221,
+          "type": "image/svg+xml"
+        },
+        "chevron-left.svg": {
+          "blob": "937b73a27ff46c3ecbbc0a86cd568a98",
+          "name": "chevron-left.svg",
+          "size": 222,
+          "type": "image/svg+xml"
+        },
+        "chevron-right.svg": {
+          "blob": "8f26a94aaae93ac9e8755ac311799ec3",
+          "name": "chevron-right.svg",
+          "size": 221,
+          "type": "image/svg+xml"
+        },
+        "chevron-up.svg": {
+          "blob": "05a40f18ff0df872da99899b7a5eee70",
+          "name": "chevron-up.svg",
+          "size": 222,
+          "type": "image/svg+xml"
+        },
+        "close.svg": {
+          "blob": "dd7bac1d90136a3d9c2264235d77476e",
+          "name": "close.svg",
+          "size": 233,
+          "type": "image/svg+xml"
+        },
+        "donut.svg": {
+          "blob": "a2cf2b89c528ce8406a9d3b18f66d9bd",
+          "name": "donut.svg",
+          "size": 251,
+          "type": "image/svg+xml"
+        },
+        "download.svg": {
+          "blob": "12e599f46c72b19c0d118fe60975a8e0",
+          "name": "download.svg",
+          "size": 254,
+          "type": "image/svg+xml"
+        },
+        "filter.svg": {
+          "blob": "45d7c7413e0f731de338f918977c7c6d",
+          "name": "filter.svg",
+          "size": 230,
+          "type": "image/svg+xml"
+        },
+        "home.svg": {
+          "blob": "dd1b757e04e0bc7cb21e2a879da6c7e0",
+          "name": "home.svg",
+          "size": 241,
+          "type": "image/svg+xml"
+        },
+        "info.svg": {
+          "blob": "dc31e6b779b93df4f6f5499c24e4b1c7",
+          "name": "info.svg",
+          "size": 264,
+          "type": "image/svg+xml"
+        },
+        "list.svg": {
+          "blob": "42d7ebae5b3bf34422a30cb24d44f881",
+          "name": "list.svg",
+          "size": 264,
+          "type": "image/svg+xml"
+        },
+        "minus.svg": {
+          "blob": "ba1eb79039cfcdfe608fe6e25a73d4cb",
+          "name": "minus.svg",
+          "size": 205,
+          "type": "image/svg+xml"
+        },
+        "pencil.svg": {
+          "blob": "afb62f9836b43c40c1cc22e2406247ac",
+          "name": "pencil.svg",
+          "size": 228,
+          "type": "image/svg+xml"
+        },
+        "plus.svg": {
+          "blob": "0dbd3b49aa3b73d6cfc12aad1beb24e7",
+          "name": "plus.svg",
+          "size": 213,
+          "type": "image/svg+xml"
+        },
+        "refresh.svg": {
+          "blob": "0e060806acdbe46cc80fe78dd55658e9",
+          "name": "refresh.svg",
+          "size": 247,
+          "type": "image/svg+xml"
+        },
+        "search.svg": {
+          "blob": "6bf56dfbc16105c63f18f63ab9fd36fd",
+          "name": "search.svg",
+          "size": 261,
+          "type": "image/svg+xml"
+        },
+        "settings.svg": {
+          "blob": "4a887fa7ceae38304a232565418872ed",
+          "name": "settings.svg",
+          "size": 357,
+          "type": "image/svg+xml"
+        },
+        "split.svg": {
+          "blob": "7ff06367d27cb313ec5238f37faf92c5",
+          "name": "split.svg",
+          "size": 314,
+          "type": "image/svg+xml"
+        },
+        "tag.svg": {
+          "blob": "43fa76f823120b7f265c10e4241b12ae",
+          "name": "tag.svg",
+          "size": 267,
+          "type": "image/svg+xml"
+        },
+        "target.svg": {
+          "blob": "385b99404a2810ed3e3fec5b95089eea",
+          "name": "target.svg",
+          "size": 279,
+          "type": "image/svg+xml"
+        },
+        "trash.svg": {
+          "blob": "49835ac435006621b0ab990137347637",
+          "name": "trash.svg",
+          "size": 266,
+          "type": "image/svg+xml"
+        },
+        "upload.svg": {
+          "blob": "1166f2acf5ec6edb69e322a252d0573f",
+          "name": "upload.svg",
+          "size": 256,
+          "type": "image/svg+xml"
+        },
+        "wallet.svg": {
+          "blob": "8d84d63005334fefefdcb83cef45922b",
+          "name": "wallet.svg",
+          "size": 321,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Icons",
+      "order": [
+        "home.svg",
+        "list.svg",
+        "bars.svg",
+        "donut.svg",
+        "wallet.svg",
+        "target.svg",
+        "bank.svg",
+        "tag.svg",
+        "calendar.svg",
+        "settings.svg",
+        "plus.svg",
+        "minus.svg",
+        "search.svg",
+        "filter.svg",
+        "refresh.svg",
+        "upload.svg",
+        "download.svg",
+        "trash.svg",
+        "pencil.svg",
+        "split.svg",
+        "close.svg",
+        "check.svg",
+        "arrow-up.svg",
+        "arrow-down.svg",
+        "chevron-up.svg",
+        "chevron-down.svg",
+        "chevron-left.svg",
+        "chevron-right.svg",
+        "alert.svg",
+        "info.svg"
+      ],
+      "tile": "xs"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-09-22T19:13:56Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Icons"
+  ],
+  "lastChange": {
+    "by": "owner",
+    "via": "Cowork",
+    "at": "2026-09-29T12:30:18Z",
+    "note": "Sparkline: fill variant, and the last dot no longer clipped by the viewBox edge."
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "BudgetTracker",
+  "sections": {},
+  "title": "Budget Tracker"
+}

@@ -1,0 +1,27 @@
+<!-- @dsCard group="Budgets and accounts" height=280 subtitle="Category, remaining, and the meter" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var budgets = [
+      { category: "Boodschappen", slot: 1, spent: 182.4, limit: 450 },
+      { category: "Vervoer", slot: 2, spent: 118, limit: 130 },
+      { category: "Wonen", slot: 3, spent: 1240, limit: 1240 },
+      { category: "Abonnementen", slot: 4, spent: 71.5, limit: 60 },
+      { category: "Zorg", slot: 5, spent: 22, limit: 200 },
+      { category: "Overig", slot: 0, spent: 64.15, limit: 150 }
+    ];
+    return h("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--space-3)" } },
+      budgets.map(function (b, i) {
+        return h(B.BudgetCard, {
+          key: i, category: b.category, color: (b.slot === 0 ? "var(--chart-other)" : "var(--chart-" + b.slot + ")"),
+          spent: b.spent, limit: b.limit
+        });
+      }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

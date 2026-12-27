@@ -1,0 +1,39 @@
+<!-- @dsCard group="Overlays" height=430 subtitle="The overflow menu TopBar's guidance already assumed" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var l = React.useState(null), last = l[0], setLast = l[1];
+    var items = [
+      { value: "export", label: "Exporteren als CSV", icon: "download" },
+      { value: "rules", label: "Regel maken", icon: "filter" },
+      { value: "split", label: "Transactie splitsen", icon: "split", hint: "\u2318S" },
+      { separator: true },
+      { value: "hide", label: "Verbergen in overzicht", icon: "close", disabled: true },
+      { value: "delete", label: "Transactie verwijderen", icon: "trash", tone: "danger" }
+    ];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)" } },
+      h("div", { style: { border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", overflow: "hidden", maxWidth: "560px" } },
+        h(B.TopBar, {
+          title: "Albert Heijn 1234", onBack: function () {},
+          actions: h("span", { className: "bt-row", style: { gap: 0, flexWrap: "nowrap" } },
+            h(B.IconButton, { icon: "search", label: "Zoeken" }),
+            h(B.IconButton, { icon: "pencil", label: "Bewerken" }),
+            h(B.Menu, { items: items, onSelect: setLast, defaultOpen: true }))
+        })),
+      h("div", { className: "bt-row", style: { gap: "var(--space-3)" } },
+        h(B.Menu, {
+          items: items, onSelect: setLast, align: "start",
+          trigger: h(B.Button, { variant: "secondary", iconEnd: "chevron-down" }, "Acties")
+        }),
+        h("span", { style: { font: "400 13px var(--font-sans)", color: "var(--ink-secondary)" } },
+          last ? "gekozen: " + last : "niets gekozen")),
+      h("span", { style: { font: "400 12px/16px var(--font-sans)", color: "var(--ink-muted)", maxWidth: "56ch" } },
+        "Pijltjes navigeren, Enter kiest, Escape sluit. Het paneel hangt aan de viewport, dus een overflow-container kan het niet afknippen."));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

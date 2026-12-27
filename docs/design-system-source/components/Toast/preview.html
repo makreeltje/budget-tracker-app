@@ -1,0 +1,43 @@
+<!-- @dsCard group="Feedback" height=400 subtitle="Transient confirmation, with the undo that makes bulk actions safe" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var t = B.useToasts({ limit: 3, duration: 6000 });
+    var c = React.useState(1284), count = c[0], setCount = c[1];
+    React.useEffect(function () {
+      t.push({ tone: "positive", title: "Categorie gewijzigd", body: "42 transacties naar Boodschappen.", duration: 0 });
+      t.push({ tone: "negative", title: "12 transacties verwijderd", actionLabel: "Ongedaan maken", duration: 0 });
+    }, []);
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)" } },
+      h("div", { className: "bt-row", style: { gap: "var(--space-2)" } },
+        h(B.Button, { variant: "secondary", icon: "check", onClick: function () {
+          t.push({ tone: "positive", title: "Categorie gewijzigd", body: "42 transacties naar Boodschappen." });
+        } }, "Positief"),
+        h(B.Button, { variant: "secondary", icon: "info", onClick: function () {
+          t.push({ tone: "info", body: "Synchronisatie met KNAB gestart." });
+        } }, "Info"),
+        h(B.Button, { variant: "secondary", icon: "alert", onClick: function () {
+          t.push({ tone: "warning", title: "Koppeling verouderd", body: "ASN is 14 dagen niet bijgewerkt." });
+        } }, "Waarschuwing"),
+        h(B.Button, { variant: "danger", icon: "trash", onClick: function () {
+          var removed = 12; setCount(count - removed);
+          t.push({
+            tone: "negative", title: formatCount(removed) + " transacties verwijderd",
+            actionLabel: "Ongedaan maken", duration: 8000,
+            onAction: function () { setCount(function (c2) { return c2 + removed; }); }
+          });
+        } }, "Verwijder 12 (met undo)")),
+      h("div", { style: { padding: "var(--space-3)", background: "var(--surface-sunken)", borderRadius: "var(--radius-sm)", font: "400 13px var(--font-sans)", color: "var(--ink-secondary)" } },
+        "Transacties in de lijst: ", h("strong", { style: { fontVariantNumeric: "tabular-nums" } }, formatCount(count))),
+      h("span", { style: { font: "400 12px/16px var(--font-sans)", color: "var(--ink-muted)", maxWidth: "58ch" } },
+        "De balk onderaan telt af en pauzeert zodra je er met de muis op staat of erin focust. Meer dan drie tegelijk kan niet \u2014 de oudste valt eraf."),
+      h(B.ToastHost, { toasts: t.toasts, onDismiss: t.dismiss }));
+  }
+  function formatCount(n) { return B.formatMoney(n, { decimals: false }).replace(/[^0-9.]/g, ""); }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

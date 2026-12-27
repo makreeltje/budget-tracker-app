@@ -1,0 +1,25 @@
+<!-- @dsCard group="Forms" height=240 subtitle="Native select with the system's chrome" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var cats = [
+      { value: "boodschappen", label: "Boodschappen" },
+      { value: "vervoer", label: "Vervoer" },
+      { value: "wonen", label: "Wonen" },
+      { value: "abonnementen", label: "Abonnementen" },
+      { value: "zorg", label: "Zorg" },
+      { value: "overig", label: "Overig" }
+    ];
+    return h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4) var(--space-6)", maxWidth: "720px" } },
+      h(B.Select, { label: "Categorie", options: cats, defaultValue: "boodschappen", help: "Bepaalt in welk budget deze transactie valt." }),
+      h(B.Select, { label: "Rekening", options: ["Betaalrekening", "Spaarrekening", "Creditcard"], placeholder: "Kies een rekening" }),
+      h(B.Select, { label: "Periode", options: ["Deze maand", "Vorige maand", "Dit jaar"], defaultValue: "Deze maand" }),
+      h(B.Select, { label: "Categorie", options: cats, defaultValue: "", placeholder: "Kies een categorie", error: "Kies een categorie voor deze transactie." }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

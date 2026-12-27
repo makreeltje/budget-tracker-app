@@ -1,0 +1,22 @@
+<!-- @dsCard group="Forms" height=500 subtitle="dd-mm-yyyy always, and a range for the transaction filter" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var d = React.useState("2026-09-22"), day = d[0], setDay = d[1];
+    var r = React.useState({ from: "2026-09-01", to: "2026-09-22" }), range = r[0], setRange = r[1];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "560px" } },
+      h(B.Field, { label: "Datum", help: "Altijd dd-mm-jjjj, ongeacht de taalinstelling van het systeem." },
+        function (f) { return h(B.DatePicker, { id: f.id, value: day, onChange: setDay, defaultOpen: true, "aria-describedby": f.describedBy }); }),
+      h(B.Field, { label: "Periode", help: "\u00c9\u00e9n veld in plaats van twee losse pickers." },
+        function (f) { return h(B.DatePicker, { id: f.id, range: true, value: range, onChange: setRange, "aria-describedby": f.describedBy }); }),
+      h("div", { style: { padding: "var(--space-3)", background: "var(--surface-sunken)", borderRadius: "var(--radius-sm)" } },
+        h("pre", { style: { margin: 0, font: "400 12px/18px var(--font-mono)", color: "var(--ink-secondary)" } },
+          "value  " + JSON.stringify(day) + "\nrange  " + JSON.stringify(range))));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

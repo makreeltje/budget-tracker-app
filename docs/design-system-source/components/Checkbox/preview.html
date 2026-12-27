@@ -1,0 +1,26 @@
+<!-- @dsCard group="Forms" height=170 subtitle="Including the indeterminate header state" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var s = React.useState({ a: true, b: false, c: true });
+    var state = s[0], set = s[1];
+    var all = state.a && state.b && state.c;
+    var some = (state.a || state.b || state.c) && !all;
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-3)" } },
+      h(B.Checkbox, {
+        label: "Alle transacties", checked: all, indeterminate: some,
+        onChange: function (e) { var v = e.target.checked; set({ a: v, b: v, c: v }); }
+      }),
+      h("div", { className: "bt-stack", style: { gap: "var(--space-2)", paddingLeft: "var(--space-6)" } },
+        h(B.Checkbox, { label: "Albert Heijn 1234", checked: state.a, onChange: function (e) { set(Object.assign({}, state, { a: e.target.checked })); } }),
+        h(B.Checkbox, { label: "NS Reizigers", checked: state.b, onChange: function (e) { set(Object.assign({}, state, { b: e.target.checked })); } }),
+        h(B.Checkbox, { label: "Spotify AB", checked: state.c, onChange: function (e) { set(Object.assign({}, state, { c: e.target.checked })); } })),
+      h(B.Checkbox, { label: "Ook al gecategoriseerde transacties", disabled: true }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

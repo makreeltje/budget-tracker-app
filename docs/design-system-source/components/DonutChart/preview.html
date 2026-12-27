@@ -1,0 +1,26 @@
+<!-- @dsCard group="Charts" height=260 subtitle="Category breakdown with a total in the middle" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var data = [
+      { label: "Wonen", value: 1240, slot: 3 },
+      { label: "Boodschappen", value: 396, slot: 1 },
+      { label: "Vervoer", value: 118, slot: 2 },
+      { label: "Abonnementen", value: 71.5, slot: 4 },
+      { label: "Overig", value: 112, slot: 0 }
+    ];
+    var total = data.reduce(function (a, d) { return a + d.value; }, 0);
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-3)" } },
+      h("span", { style: { font: "600 16px/22px var(--font-sans)" } }, "Uitgaven september"),
+      h(B.DonutChart, {
+        data: data, centerLabel: "TOTAAL", centerValue: total,
+        ariaLabel: "Uitgaven per categorie in september"
+      }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,243 @@
+name: CI
+
+on:
+  push:
+    # "**" (not "*") so a slash in the branch name, like "feature/x", still matches -
+    # every branch gets built now, not just main.
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+jobs:
+  # Docs are not in the image (.dockerignore drops docs/ and *.md), so a push that
+  # only touches those cannot change what gets tested or shipped. Decided here with
+  # plain git rather than workflow-level `paths-ignore`: that would leave no check
+  # at all on such a commit, and a required check that never reports blocks a merge
+  # forever. Skipped jobs report as "skipped", which GitHub counts as passing.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          # A tag always builds. A new branch has no "before" (all zeros), and after
+          # a force-push "before" may be gone from history - compare against main
+          # there, and build everything if even that fails.
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            code=true
+          else
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] \
+              || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+              git fetch origin main --quiet || true
+              base=$(git merge-base origin/main HEAD 2>/dev/null || true)
+            fi
+            if [ -z "$base" ] || ! files=$(git diff --name-only "$base" HEAD); then
+              code=true
+            elif printf '%s\n' "$files" | grep -vE '^docs/|\.md$' | grep -q .; then
+              code=true
+            else
+              code=false
+            fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Code gewijzigd: $code" >> "$GITHUB_STEP_SUMMARY"
+
+  backend:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: budget
+          POSTGRES_PASSWORD: budget
+          POSTGRES_DB: budget_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U budget -d budget_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL: postgresql+psycopg://budget:budget@localhost:5432/budget_test
+      SECRET_KEY: ci-secret-key-not-used-in-production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.1.0
+        with:
+          cache-dependency-glob: backend/uv.lock
+      # The same locked versions as the image. --locked rather than --frozen: it also
+      # fails when pyproject.toml changed without the lock being updated.
+      - run: uv sync --locked --python 3.12 --extra dev
+        working-directory: backend
+      - run: .venv/bin/ruff check app tests
+        working-directory: backend
+      - run: .venv/bin/ruff format --check app tests
+        working-directory: backend
+      - run: .venv/bin/python -m pytest -q | tee pytest-output.txt
+        working-directory: backend
+      # setup-node and the image job's own step both leave something on the run's
+      # Summary tab; setup-uv does not, so backend was the only job with nothing
+      # there. Reuses the same pytest output rather than running the suite twice.
+      - name: Samenvatting
+        run: |
+          {
+            echo "### Backend"
+            echo
+            echo '```'
+            tail -1 pytest-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+        working-directory: backend
+
+  frontend:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run test
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  image:
+    needs: [backend, frontend]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history, not the default shallow clone: version numbers below are
+          # counted from commit history, which needs it.
+          fetch-depth: 0
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Main counts up as v1, v2, v3... - one per commit on main, so it never repeats
+      # and needs no version file edited by hand. A feature branch is versioned
+      # against the main version it branched from: branch off v2, and its own builds
+      # count as v2.1, v2.2, v2.3... - rebasing onto a newer main naturally moves it
+      # to v3.1 instead, since that is recomputed from the branch point every time.
+      - name: Bepaal versie
+        id: version
+        run: |
+          git fetch origin main --quiet
+          ref="${{ github.ref_name }}"
+          if [ "$ref" = "main" ] || [ "$ref" = "master" ]; then
+            n=$(git rev-list --count HEAD)
+            echo "value=v${n}" >> "$GITHUB_OUTPUT"
+          else
+            base_sha=$(git merge-base origin/main HEAD)
+            base=$(git rev-list --count "$base_sha")
+            sub=$(git rev-list --count "${base_sha}..HEAD")
+            echo "value=v${base}.${sub}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/metadata-action@v6
+        id: meta
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=${{ steps.version.outputs.value }}
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=short
+            type=ref,event=branch,enable=${{ github.ref_name != 'main' }}
+            type=semver,pattern={{version}}
+          labels: |
+            org.opencontainers.image.version=${{ steps.version.outputs.value }}
+            org.opencontainers.image.title=Budget Tracker
+
+      - name: Image bouwen om te testen
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: budget-tracker:ci
+          build-args: |
+            APP_VERSION=${{ steps.version.outputs.value }}
+          cache-from: type=gha
+          provenance: false
+          sbom: false
+
+      # As locked down as it runs in Kubernetes. Before the push, so an image that does
+      # not start this way is never published.
+      - name: Image testen zonder rechten, met alleen-lezen bestandssysteem
+        run: |
+          docker network create proef
+          docker run -d --name proef-db --network proef -e POSTGRES_USER=budget \
+            -e POSTGRES_PASSWORD=budget -e POSTGRES_DB=budget postgres:18-alpine
+          # -h: the image first runs a temporary server that only listens on its socket.
+          timeout 60 sh -c 'until docker exec proef-db pg_isready -h 127.0.0.1 -U budget; do sleep 1; done'
+          docker run -d --name proef-app --network proef -p 8000:8000 \
+            --read-only --cap-drop=ALL --security-opt=no-new-privileges --tmpfs /tmp \
+            -e DATABASE_URL=postgresql+psycopg://budget:budget@proef-db:5432/budget \
+            -e SECRET_KEY=ci-secret-key-not-used-in-production budget-tracker:ci
+          if ! timeout 60 sh -c 'until curl -fsS localhost:8000/api/ready; do sleep 1; done'; then
+            docker logs proef-app
+            exit 1
+          fi
+          curl -fsS localhost:8000/api/health
+
+          docker stop proef-db
+          code=$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/api/ready)
+          echo "ready zonder database: $code"
+          [ "$code" = 503 ]
+          curl -fsS localhost:8000/api/health
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Baked in, so the running container can report which build it is.
+          build-args: |
+            APP_VERSION=${{ steps.version.outputs.value }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          # BuildKit's default provenance attestation wraps even a single-platform
+          # image in a manifest list (image manifest + a separate, untagged
+          # attestation manifest). Harmless on its own, but it broke every tag once
+          # the GHCR cleanup workflow's "delete untagged versions" step started
+          # sweeping those attestation manifests right out from under the tags that
+          # still referenced them - see docs/roadmap.md. Not worth it for a personal
+          # homelab image with no supply-chain consumer, so both are off.
+          provenance: false
+          sbom: false
+
+      - name: Samenvatting
+        run: |
+          {
+            echo "### Image gepubliceerd"
+            echo
+            echo "Versie: \`${{ steps.version.outputs.value }}\`"
+            echo
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

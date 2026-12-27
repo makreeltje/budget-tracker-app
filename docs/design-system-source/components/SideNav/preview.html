@@ -1,0 +1,35 @@
+<!-- @dsCard group="Navigation" height=400 subtitle="Desktop navigation, expanded and collapsed" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var s = React.useState("transacties"), v = s[0], set = s[1];
+    var groups = [
+      { items: [
+        { value: "overzicht", label: "Overzicht", icon: "home" },
+        { value: "transacties", label: "Transacties", icon: "list", count: 1284 },
+        { value: "budgetten", label: "Budgetten", icon: "target" },
+        { value: "inzicht", label: "Inzicht", icon: "bars" }
+      ] },
+      { label: "Rekeningen", items: [
+        { value: "betaal", label: "Betaalrekening", icon: "bank" },
+        { value: "spaar", label: "Spaarrekening", icon: "bank" },
+        { value: "credit", label: "Creditcard", icon: "wallet" }
+      ] },
+      { label: "Beheer", items: [
+        { value: "regels", label: "Regels", icon: "filter", count: 24 },
+        { value: "import", label: "Import", icon: "upload" },
+        { value: "instellingen", label: "Instellingen", icon: "settings" }
+      ] }
+    ];
+    return h("div", { className: "bt-row", style: { gap: "var(--space-6)", alignItems: "stretch", flexWrap: "nowrap", height: "340px" } },
+      h(B.SideNav, { groups: groups, value: v, onChange: set }),
+      h(B.SideNav, { groups: groups, value: v, onChange: set, collapsed: true }),
+      h("div", { style: { flex: "1 1 auto", display: "grid", placeContent: "center", font: "400 13px var(--font-sans)", color: "var(--ink-muted)" } }, v));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

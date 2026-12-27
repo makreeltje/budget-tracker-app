@@ -1,0 +1,23 @@
+<!-- @dsCard group="Navigation" height=240 subtitle="Switching panels inside one screen" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var s = React.useState("alle"), v = s[0], set = s[1];
+    var items = [
+      { value: "alle", label: "Alle", count: 1284 },
+      { value: "ongecategoriseerd", label: "Ongecategoriseerd", count: 42 },
+      { value: "terugkerend", label: "Terugkerend", count: 18 },
+      { value: "gesplitst", label: "Gesplitst", count: 3 }
+    ];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "620px" } },
+      h(B.Tabs, { items: items, value: v, onChange: set, label: "Transactiefilters" }),
+      h("div", { role: "tabpanel", style: { padding: "var(--space-4)", background: "var(--surface-raised)", border: "1px solid var(--border-default)", borderRadius: "var(--radius-md)", font: "400 14px/20px var(--font-sans)", color: "var(--ink-secondary)" } },
+        "Paneel: " + v));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,38 @@
+<!-- @dsCard group="Feedback" height=320 subtitle="The (i) that replaces the native title attribute" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-5)" } },
+      h("div", { className: "bt-row", style: { gap: "var(--space-3)" } },
+        h(B.StatTile, {
+          label: "Vrij besteedbaar", value: 1284.6, sign: "none",
+          style: { minWidth: "220px" },
+          explain: h(B.Explain, { title: "Vrij besteedbaar" },
+            "Inkomen van deze maand min je vaste lasten en min wat je al aan variabele budgetten hebt uitgegeven."),
+          caption: "8 dagen te gaan"
+        }),
+        h(B.StatTile, {
+          label: "Spaarquote", value: 412, sign: "none",
+          style: { minWidth: "220px" },
+          explain: h(B.Explain, { title: "Spaarquote" },
+            "Wat er aan het eind van de maand overblijft, gedeeld door je netto-inkomen."),
+          delta: 0.06, caption: "t.o.v. augustus"
+        })),
+      h(B.Field, {
+        label: "Drempel voor waarschuwingen",
+        explain: h(B.Explain, null, "Bij welk percentage van een budget je een melding krijgt. 85% is de standaard."),
+        help: "Geldt voor alle budgetten."
+      }, function (f) {
+        return h("input", { id: f.id, className: "bt-input", defaultValue: "85%", "aria-describedby": f.describedBy, style: { maxWidth: "160px" } });
+      }),
+      h("div", { className: "bt-row", style: { gap: "var(--space-2)" } },
+        h("span", { style: { font: "500 12px var(--font-sans)", color: "var(--ink-muted)" } }, "Kolomkop"),
+        h(B.Explain, { align: "start", defaultOpen: true }, "Uitleg hangt aan de viewport, dus ook op de meest rechtse kolom valt het paneel niet buiten beeld.")));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

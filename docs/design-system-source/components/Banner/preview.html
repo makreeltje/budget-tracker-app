@@ -1,0 +1,23 @@
+<!-- @dsCard group="Feedback" height=300 subtitle="Four tones, each with an icon and a word" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-3)", maxWidth: "620px" } },
+      h(B.Banner, { tone: "negative", title: "Import mislukt",
+        action: h(B.Button, { variant: "ghost", icon: "upload" }, "Opnieuw proberen") },
+        "We konden knab-2026-09.csv niet lezen. Controleer of het een CSV-export van je bank is."),
+      h(B.Banner, { tone: "warning", title: "Koppeling verouderd",
+        action: h(B.Button, { variant: "ghost", icon: "refresh" }, "Opnieuw koppelen") },
+        "De koppeling met ASN is 14 dagen niet bijgewerkt. Je saldo kan achterlopen."),
+      h(B.Banner, { tone: "info", onDismiss: function () {} },
+        "42 nieuwe transacties zijn automatisch gecategoriseerd op basis van je regels."),
+      h(B.Banner, { tone: "positive", title: "Budgetten bijgewerkt" },
+        "Je budgetten voor oktober zijn overgenomen van september."));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

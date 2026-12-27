@@ -1,0 +1,31 @@
+<!-- @dsCard group="Forms" height=420 subtitle="The bank-export import, drag or keyboard" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var f = React.useState([
+      { name: "knab-2026-09.csv", size: 48210 },
+      { name: "asn-2026-09.csv", size: 31040 },
+      { name: "vakantie.pdf", size: 1840233, error: "Geen CSV" }
+    ]), files = f[0], setFiles = f[1];
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "520px" } },
+      h(B.FileDropzone, {
+        accept: ".csv,.mt940", multiple: true, files: files,
+        title: "Sleep je bankexport hierheen",
+        hint: "of klik om bestanden te kiezen",
+        onFiles: function (list) {
+          setFiles(files.concat(list.map(function (x) { return { name: x.name, size: x.size }; })));
+        },
+        onRemove: function (file, i) {
+          setFiles(files.filter(function (_, j) { return j !== i; }));
+        }
+      }),
+      h(B.Banner, { tone: "info" },
+        "CSV en MT940 van KNAB en ASN worden herkend. Andere banken: exporteer als CSV met kolomkoppen."));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

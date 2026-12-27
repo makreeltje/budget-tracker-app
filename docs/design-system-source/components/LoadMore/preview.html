@@ -1,0 +1,25 @@
+<!-- @dsCard group="Feedback" height=260 subtitle="How a long list ends" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    var s = React.useState(250), loaded = s[0], setLoaded = s[1];
+    var b = React.useState(false), busy = b[0], setBusy = b[1];
+    var total = 4812;
+    function more() {
+      setBusy(true);
+      setTimeout(function () { setBusy(false); setLoaded(Math.min(total, loaded + 250)); }, 500);
+    }
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)", maxWidth: "520px" } },
+      h(B.ListFrame, null,
+        h(B.TransactionRow, { title: "Albert Heijn 1234", meta: "22 sep \u00b7 Boodschappen", amount: -38.45, icon: "tag", sign: "always" }),
+        h(B.TransactionRow, { title: "NS Reizigers", meta: "21 sep \u00b7 Vervoer", amount: -12.6, icon: "tag", sign: "always" })),
+      h(B.LoadMore, { id: "tx", loaded: loaded, total: total, loading: busy, onLoad: more, noun: "transacties" }),
+      h(B.LoadMore, { loaded: 4812, total: 4812, noun: "transacties" }));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>

@@ -1,0 +1,28 @@
+<!-- @dsCard group="Budgets and accounts" height=300 subtitle="The headline figures, with direction that knows what is good" -->
+<div id="root" class="bt-preview"></div>
+<script>
+(function () {
+  var B = window.BudgetTracker;
+  var h = React.createElement;
+
+  function Demo() {
+    return h("div", { className: "bt-stack", style: { gap: "var(--space-4)" } },
+      h("div", { style: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--space-3)" } },
+        h(B.StatTile, { label: "Te besteden", value: 1284.6, sign: "none", caption: "8 dagen te gaan" }),
+        h(B.StatTile, {
+          label: "Uitgegeven", value: 1816.4, sign: "none", delta: -0.12, deltaGoodWhen: "down",
+          caption: "t.o.v. augustus", projection: 2483.19
+        }),
+        h(B.StatTile, {
+          label: "Inkomen", value: 3101, sign: "none", delta: 0.04, caption: "t.o.v. augustus",
+          explain: h(B.Explain, null, "Alles wat als bij-boeking binnenkwam, min terugstortingen.")
+        }),
+        h(B.StatTile, { label: "Vaste lasten", value: 1240, sign: "none", caption: "40% van je inkomen" })),
+      h("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--space-3)", maxWidth: "520px" } },
+        h(B.StatTile, { label: "Saldo alle rekeningen", value: 16401.19, size: "hero", sign: "none" },
+          h(B.Sparkline, { values: [14100, 14320, 14980, 15210, 15040, 15890, 16401], fill: true, height: 36 })),
+        h(B.StatTile, { label: "Netto deze maand", value: -412.35, sign: "always", caption: "een verliesmaand — sign 'always' laat het minteken zien" })));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(h(Demo));
+})();
+</script>
